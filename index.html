@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>⚽ Elite Football Game - Advanced Penalty Shootout</title>
+    <title>⚽ Elite Football Game - Pro Edition</title>
     <style>
         * {
             margin: 0;
@@ -21,19 +21,20 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
+            overflow-x: hidden;
         }
 
         /* Header Section */
         .header {
             width: 100%;
-            max-width: 900px;
+            max-width: 1000px;
             background: linear-gradient(90deg, #1a2a6c, #b21f1f, #fdbb2d);
             padding: 20px;
             border-radius: 15px;
             margin-bottom: 20px;
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
             gap: 15px;
         }
 
@@ -47,21 +48,65 @@
         }
 
         .stat-label {
-            font-size: 12px;
+            font-size: 11px;
             opacity: 0.8;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         .stat-value {
-            font-size: 24px;
+            font-size: 22px;
             margin-top: 5px;
             color: #00ff87;
         }
 
+        /* Navigation Tabs */
+        .tab-navigation {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #00ff87;
+            color: #00ff87;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .tab-btn.active {
+            background: #00ff87;
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 255, 135, 0.6);
+        }
+
+        .tab-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
         /* Main Container */
         .main-container {
-            max-width: 900px;
+            max-width: 1000px;
             width: 100%;
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -281,13 +326,94 @@
             box-shadow: 0 12px 30px rgba(255, 0, 110, 0.6);
         }
 
+        /* Settings Section */
+        .settings-section {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #ff9800;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .setting-group {
+            margin-bottom: 20px;
+        }
+
+        .setting-title {
+            font-weight: bold;
+            font-size: 14px;
+            color: #ff9800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 10px;
+            background: #222;
+            border: 2px solid #ff9800;
+            border-radius: 8px;
+            color: #ff9800;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .option-btn.active {
+            background: #ff9800;
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.6);
+        }
+
+        .option-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Leaderboard */
+        .leaderboard-section {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #ffd700;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .rank-badge {
+            font-weight: bold;
+            font-size: 18px;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .rank-1 { color: #ffd700; }
+        .rank-2 { color: #c0c0c0; }
+        .rank-3 { color: #cd7f32; }
+
         /* Results Panel */
         .results-panel {
             background: rgba(0, 0, 0, 0.7);
             padding: 20px;
             border-radius: 15px;
             border: 2px solid #ffd700;
-            max-width: 900px;
+            max-width: 1000px;
             width: 100%;
             display: none;
             margin-top: 20px;
@@ -298,7 +424,7 @@
         }
 
         .result-title {
-            font-size: 24px;
+            font-size: 28px;
             font-weight: bold;
             margin-bottom: 12px;
             text-align: center;
@@ -319,68 +445,58 @@
             text-align: center;
         }
 
-        /* Difficulty Settings */
-        .difficulty-panel {
+        /* Tutorial */
+        .tutorial-section {
             background: rgba(0, 0, 0, 0.6);
             padding: 20px;
             border-radius: 15px;
-            border: 2px solid #ff9800;
-            margin-bottom: 20px;
-            max-width: 900px;
-            width: 100%;
+            border: 2px solid #00ffff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
         }
 
-        .difficulty-options {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .diff-btn {
+        .tutorial-item {
+            margin-bottom: 15px;
             padding: 12px;
-            background: #222;
-            border: 2px solid #ff9800;
-            border-radius: 8px;
-            color: #ff9800;
-            cursor: pointer;
-            transition: all 0.3s;
+            background: rgba(0, 255, 255, 0.1);
+            border-left: 4px solid #00ffff;
+            border-radius: 6px;
         }
 
-        .diff-btn.active {
-            background: #ff9800;
+        .tutorial-title {
+            font-weight: bold;
+            color: #00ffff;
+            margin-bottom: 5px;
+        }
+
+        .tutorial-text {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Sound Toggle */
+        .sound-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00ff87, #60efff);
+            border: none;
+            border-radius: 50%;
             color: #000;
-            box-shadow: 0 0 15px rgba(255, 152, 0, 0.6);
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 255, 135, 0.4);
+            transition: all 0.3s;
+            z-index: 100;
         }
 
-        .diff-btn:hover {
-            transform: scale(1.05);
+        .sound-toggle:hover {
+            transform: scale(1.1);
         }
 
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .main-container {
-                grid-template-columns: 1fr;
-            }
-
-            .stadium-container {
-                grid-column: span 1;
-            }
-
-            .header {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        /* Animation for goal celebration */
-        @keyframes celebrate {
-            0% { transform: scale(1) rotate(0deg); }
-            50% { transform: scale(1.2) rotate(10deg); }
-            100% { transform: scale(1) rotate(0deg); }
-        }
-
-        .celebrate {
-            animation: celebrate 0.6s ease-out;
+        .sound-toggle.muted {
+            opacity: 0.5;
         }
 
         /* Toast notification */
@@ -410,9 +526,46 @@
                 opacity: 1;
             }
         }
+
+        /* Animation for goal celebration */
+        @keyframes celebrate {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .celebrate {
+            animation: celebrate 0.6s ease-out;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stadium-container {
+                grid-column: span 1;
+            }
+
+            .header {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .sound-toggle {
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
     </style>
 </head>
 <body>
+
+    <!-- Sound Toggle -->
+    <button class="sound-toggle" id="sound-toggle" onclick="toggleSound()">🔊</button>
 
     <!-- Header Stats -->
     <div class="header">
@@ -429,93 +582,235 @@
             <div class="stat-value"><span id="accuracy">0</span>%</div>
         </div>
         <div class="stat-box">
+            <div class="stat-label">Best Score</div>
+            <div class="stat-value"><span id="best-score">0</span></div>
+        </div>
+        <div class="stat-box">
             <div class="stat-label">Difficulty</div>
-            <div class="stat-value"><span id="diff-display">NORMAL</span></div>
+            <div class="stat-value"><span id="diff-display">EASY</span></div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Games Played</div>
+            <div class="stat-value"><span id="games-played">0</span></div>
         </div>
     </div>
 
-    <!-- Difficulty Selection -->
-    <div class="difficulty-panel">
-        <div class="control-label">⚙️ Select Difficulty</div>
-        <div class="difficulty-options">
-            <button class="diff-btn active" onclick="setDifficulty('easy')">🟢 Easy</button>
-            <button class="diff-btn" onclick="setDifficulty('normal')">🟡 Normal</button>
-            <button class="diff-btn" onclick="setDifficulty('hard')">🔴 Hard</button>
-            <button class="diff-btn" onclick="setDifficulty('extreme')">⚫ Extreme</button>
-        </div>
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+        <button class="tab-btn active" onclick="switchTab('game')">🎮 GAME</button>
+        <button class="tab-btn" onclick="switchTab('settings')">⚙️ SETTINGS</button>
+        <button class="tab-btn" onclick="switchTab('leaderboard')">🏆 LEADERBOARD</button>
+        <button class="tab-btn" onclick="switchTab('tutorial')">📚 TUTORIAL</button>
+        <button class="tab-btn" onclick="switchTab('stats')">📊 STATISTICS</button>
     </div>
 
-    <!-- Main Container -->
-    <div class="main-container">
-        <!-- Stadium -->
-        <div class="stadium-container">
-            <div id="stadium">
-                <div class="field-lines">
-                    <div class="center-line"></div>
-                    <div class="center-circle"></div>
+    <!-- GAME TAB -->
+    <div id="game" class="tab-content active">
+        <!-- Main Container -->
+        <div class="main-container">
+            <!-- Stadium -->
+            <div class="stadium-container">
+                <div id="stadium">
+                    <div class="field-lines">
+                        <div class="center-line"></div>
+                        <div class="center-circle"></div>
+                    </div>
+                    <div id="goal"></div>
+                    <div id="keeper">🧤</div>
+                    <div id="ball"></div>
                 </div>
-                <div id="goal"></div>
-                <div id="keeper">🧤</div>
-                <div id="ball"></div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-section">
+                <div class="control-group">
+                    <label class="control-label">🎯 Shot Direction</label>
+                    <select id="aim">
+                        <option value="top-left">⬆️ Top Left Corner 🔥</option>
+                        <option value="top-right">⬆️ Top Right Corner 🔥</option>
+                        <option value="bottom-left">⬇️ Bottom Left</option>
+                        <option value="bottom-right">⬇️ Bottom Right</option>
+                        <option value="center">➡️ Panenka (Center)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">💪 Shot Power</label>
+                    <div class="power-bar">
+                        <div class="bar-container">
+                            <div class="bar-fill" id="power-fill"></div>
+                            <div class="bar-value" id="power-value">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">🎮 Spin Control</label>
+                    <input type="range" id="spin" min="-100" max="100" value="0">
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">⏱️ Total Attempts</label>
+                    <input type="number" id="attempts-input" value="5" min="1" max="10">
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="buttons-section">
+                <button id="shoot-btn" onclick="shoot()">⚽ SWIPE & SHOOT</button>
+                <button class="secondary-btn" onclick="resetGame()">🔄 NEW GAME</button>
+                <button class="secondary-btn" onclick="undoLastShot()">↩️ UNDO</button>
             </div>
         </div>
 
-        <!-- Controls -->
-        <div class="controls-section">
-            <div class="control-group">
-                <label class="control-label">🎯 Shot Direction</label>
-                <select id="aim">
-                    <option value="top-left">⬆️ Top Left Corner 🔥</option>
-                    <option value="top-right">⬆️ Top Right Corner 🔥</option>
-                    <option value="bottom-left">⬇️ Bottom Left</option>
-                    <option value="bottom-right">⬇️ Bottom Right</option>
-                    <option value="center">➡️ Panenka (Center)</option>
-                </select>
+        <!-- Results Panel -->
+        <div class="results-panel" id="results-panel">
+            <div class="result-title" id="result-title">🏆 MATCH COMPLETE!</div>
+            <div class="result-stats">
+                <div class="result-stat">
+                    <div style="font-size: 12px; opacity: 0.8;">Final Score</div>
+                    <div style="font-size: 20px; margin-top: 5px;"><span id="final-score">0</span>/<span id="final-attempts">5</span></div>
+                </div>
+                <div class="result-stat">
+                    <div style="font-size: 12px; opacity: 0.8;">Success Rate</div>
+                    <div style="font-size: 20px; margin-top: 5px;"><span id="final-accuracy">0</span>%</div>
+                </div>
+                <div class="result-stat">
+                    <div style="font-size: 12px; opacity: 0.8;">Shots Saved</div>
+                    <div style="font-size: 20px; margin-top: 5px;"><span id="shots-saved">0</span></div>
+                </div>
+                <div class="result-stat">
+                    <div style="font-size: 12px; opacity: 0.8;">Rating</div>
+                    <div style="font-size: 20px; margin-top: 5px;" id="final-rating">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div id="settings" class="tab-content">
+        <div class="settings-section" style="max-width: 1000px; margin: 0 auto;">
+            <div class="setting-group">
+                <div class="setting-title">⚙️ Difficulty Level</div>
+                <div class="option-grid">
+                    <button class="option-btn active" onclick="setDifficulty('easy')">🟢 Easy</button>
+                    <button class="option-btn" onclick="setDifficulty('normal')">🟡 Normal</button>
+                    <button class="option-btn" onclick="setDifficulty('hard')">🔴 Hard</button>
+                    <button class="option-btn" onclick="setDifficulty('extreme')">⚫ Extreme</button>
+                </div>
             </div>
 
-            <div class="control-group">
-                <label class="control-label">💪 Shot Power</label>
-                <div class="power-bar">
-                    <div class="bar-container">
-                        <div class="bar-fill" id="power-fill"></div>
-                        <div class="bar-value" id="power-value">0%</div>
+            <div class="setting-group">
+                <div class="setting-title">🎨 Game Mode</div>
+                <div class="option-grid">
+                    <button class="option-btn active" onclick="setGameMode('classic')">⚽ Classic</button>
+                    <button class="option-btn" onclick="setGameMode('survival')">💀 Survival</button>
+                    <button class="option-btn" onclick="setGameMode('time')">⏰ Time Attack</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <div class="setting-title">🎵 Audio Settings</div>
+                <div class="option-grid">
+                    <button class="option-btn active" onclick="setAudio('on')">🔊 Sound ON</button>
+                    <button class="option-btn" onclick="setAudio('off')">🔇 Sound OFF</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <div class="setting-title">💾 Data</div>
+                <div class="option-grid">
+                    <button class="option-btn secondary-btn" onclick="exportStats()">📥 Export Stats</button>
+                    <button class="option-btn secondary-btn" onclick="clearData()">🗑️ Clear Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEADERBOARD TAB -->
+    <div id="leaderboard" class="tab-content">
+        <div class="leaderboard-section" style="max-width: 1000px; margin: 0 auto;">
+            <div id="leaderboard-list"></div>
+        </div>
+    </div>
+
+    <!-- TUTORIAL TAB -->
+    <div id="tutorial" class="tab-content">
+        <div class="tutorial-section" style="max-width: 1000px; margin: 0 auto;">
+            <div class="tutorial-item">
+                <div class="tutorial-title">🎯 How to Play</div>
+                <div class="tutorial-text">Select your shot direction, adjust power and spin, then click "Swipe & Shoot" to take your penalty. Beat the goalkeeper by choosing the right corner!</div>
+            </div>
+
+            <div class="tutorial-item">
+                <div class="tutorial-title">💪 Power Bar</div>
+                <div class="tutorial-text">The power bar fills automatically. Click shoot when the power is at your desired level. Higher power = faster shot but less accuracy.</div>
+            </div>
+
+            <div class="tutorial-item">
+                <div class="tutorial-title">🌀 Spin Control</div>
+                <div class="tutorial-text">Use the spin slider to add curve to your shot. Positive spin curves right, negative spin curves left. Spin affects keeper prediction!</div>
+            </div>
+
+            <div class="tutorial-item">
+                <div class="tutorial-title">🟢🟡🔴⚫ Difficulty Levels</div>
+                <div class="tutorial-text">
+                    • Easy: Keeper is sluggish<br>
+                    • Normal: Balanced gameplay<br>
+                    • Hard: Keeper predicts better<br>
+                    • Extreme: Nearly impossible to score
+                </div>
+            </div>
+
+            <div class="tutorial-item">
+                <div class="tutorial-title">🎮 Game Modes</div>
+                <div class="tutorial-text">
+                    • Classic: Standard 5-shot penalty shootout<br>
+                    • Survival: One miss and you lose<br>
+                    • Time Attack: Score as many goals in 60 seconds
+                </div>
+            </div>
+
+            <div class="tutorial-item">
+                <div class="tutorial-title">🏆 Scoring & Ratings</div>
+                <div class="tutorial-text">
+                    • 100% accuracy = ⭐⭐⭐⭐⭐<br>
+                    • 80-99% = ⭐⭐⭐⭐<br>
+                    • 60-79% = ⭐⭐⭐<br>
+                    • 40-59% = ⭐⭐<br>
+                    • Below 40% = ⭐
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATISTICS TAB -->
+    <div id="stats" class="tab-content">
+        <div class="leaderboard-section" style="max-width: 1000px; margin: 0 auto;">
+            <div style="margin-bottom: 20px;">
+                <div class="setting-title" style="margin-bottom: 15px;">📊 Your Statistics</div>
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <div style="font-size: 12px; opacity: 0.8;">Total Games</div>
+                        <div style="font-size: 24px; margin-top: 5px;" id="stat-total-games">0</div>
+                    </div>
+                    <div class="result-stat">
+                        <div style="font-size: 12px; opacity: 0.8;">Total Goals</div>
+                        <div style="font-size: 24px; margin-top: 5px;" id="stat-total-goals">0</div>
+                    </div>
+                    <div class="result-stat">
+                        <div style="font-size: 12px; opacity: 0.8;">Average Accuracy</div>
+                        <div style="font-size: 24px; margin-top: 5px;" id="stat-avg-accuracy">0%</div>
+                    </div>
+                    <div class="result-stat">
+                        <div style="font-size: 12px; opacity: 0.8;">Best Accuracy</div>
+                        <div style="font-size: 24px; margin-top: 5px;" id="stat-best-accuracy">0%</div>
                     </div>
                 </div>
             </div>
-
-            <div class="control-group">
-                <label class="control-label">🎮 Total Attempts</label>
-                <input type="number" id="attempts-input" value="5" min="1" max="10">
-            </div>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="buttons-section">
-            <button id="shoot-btn" onclick="shoot()">⚽ SWIPE & SHOOT</button>
-            <button class="secondary-btn" onclick="resetGame()">🔄 NEW GAME</button>
-            <button class="secondary-btn" onclick="showStats()">📊 STATISTICS</button>
-        </div>
-    </div>
-
-    <!-- Results Panel -->
-    <div class="results-panel" id="results-panel">
-        <div class="result-title" id="result-title">🏆 MATCH COMPLETE!</div>
-        <div class="result-stats">
-            <div class="result-stat">
-                <div style="font-size: 12px; opacity: 0.8;">Final Score</div>
-                <div style="font-size: 20px; margin-top: 5px;"><span id="final-score">0</span>/<span id="final-attempts">5</span></div>
-            </div>
-            <div class="result-stat">
-                <div style="font-size: 12px; opacity: 0.8;">Success Rate</div>
-                <div style="font-size: 20px; margin-top: 5px;"><span id="final-accuracy">0</span>%</div>
-            </div>
-            <div class="result-stat">
-                <div style="font-size: 12px; opacity: 0.8;">Shots Saved</div>
-                <div style="font-size: 20px; margin-top: 5px;"><span id="shots-saved">0</span></div>
-            </div>
-            <div class="result-stat">
-                <div style="font-size: 12px; opacity: 0.8;">Rating</div>
-                <div style="font-size: 20px; margin-top: 5px;" id="final-rating">★★★★★</div>
+            <div style="margin-top: 20px;">
+                <div class="setting-title" style="margin-bottom: 15px;">🎯 Recent Games</div>
+                <div id="recent-games-list"></div>
             </div>
         </div>
     </div>
@@ -528,10 +823,16 @@
             maxShots: 5,
             active: false,
             difficulty: 'easy',
+            gameMode: 'classic',
             powerBarInterval: null,
             power: 0,
+            spin: 0,
+            soundEnabled: true,
             totalPower: 100,
-            history: []
+            history: [],
+            allGames: [],
+            bestScore: 0,
+            gamesPlayed: 0
         };
 
         // Coordinates for different shot targets
@@ -545,11 +846,51 @@
 
         // Difficulty configurations
         const difficultySettings = {
-            easy: { keeperSpeed: 0.5, precision: 0.3, name: 'EASY' },
-            normal: { keeperSpeed: 0.7, precision: 0.5, name: 'NORMAL' },
-            hard: { keeperSpeed: 0.9, precision: 0.7, name: 'HARD' },
-            extreme: { keeperSpeed: 1.0, precision: 0.9, name: 'EXTREME' }
+            easy: { keeperSpeed: 0.3, precision: 0.2, name: 'EASY' },
+            normal: { keeperSpeed: 0.6, precision: 0.5, name: 'NORMAL' },
+            hard: { keeperSpeed: 0.85, precision: 0.75, name: 'HARD' },
+            extreme: { keeperSpeed: 1.0, precision: 0.95, name: 'EXTREME' }
         };
+
+        // Game mode configurations
+        const gameModeSettings = {
+            classic: { name: 'Classic', description: '5 penalty shots' },
+            survival: { name: 'Survival', description: 'One miss and you lose' },
+            time: { name: 'Time Attack', description: '60 seconds to score' }
+        };
+
+        // Load data from localStorage
+        function loadGameData() {
+            const saved = localStorage.getItem('footballGameData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                gameState.allGames = data.allGames || [];
+                gameState.bestScore = data.bestScore || 0;
+                gameState.gamesPlayed = data.gamesPlayed || 0;
+            }
+            updateHeader();
+        }
+
+        // Save data to localStorage
+        function saveGameData() {
+            localStorage.setItem('footballGameData', JSON.stringify({
+                allGames: gameState.allGames,
+                bestScore: gameState.bestScore,
+                gamesPlayed: gameState.gamesPlayed
+            }));
+        }
+
+        // Switch tabs
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabName === 'leaderboard') updateLeaderboard();
+            if (tabName === 'stats') updateStatistics();
+        }
 
         // Initialize power bar animation
         function initPowerBar() {
@@ -567,22 +908,94 @@
             document.getElementById('power-value').textContent = gameState.power + '%';
         }
 
+        // Update spin value display
+        document.getElementById('spin').addEventListener('input', function() {
+            gameState.spin = parseInt(this.value);
+        });
+
         // Set difficulty
         function setDifficulty(level) {
             gameState.difficulty = level;
             document.getElementById('diff-display').textContent = difficultySettings[level].name;
-            
-            // Update button styles
-            document.querySelectorAll('.diff-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            
+            document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+                btn.classList.remove('active');
+                if ((idx === 0 && level === 'easy') || (idx === 1 && level === 'normal') || 
+                    (idx === 2 && level === 'hard') || (idx === 3 && level === 'extreme')) {
+                    btn.classList.add('active');
+                }
+            });
+            playSound('success');
             showToast(`Difficulty set to ${difficultySettings[level].name}`);
         }
 
-        // Update stats display
-        function updateStats() {
+        // Set game mode
+        function setGameMode(mode) {
+            gameState.gameMode = mode;
+            playSound('success');
+            showToast(`Game Mode: ${gameModeSettings[mode].name}`);
+        }
+
+        // Sound control
+        function toggleSound() {
+            gameState.soundEnabled = !gameState.soundEnabled;
+            const btn = document.getElementById('sound-toggle');
+            if (gameState.soundEnabled) {
+                btn.classList.remove('muted');
+                btn.textContent = '🔊';
+            } else {
+                btn.classList.add('muted');
+                btn.textContent = '🔇';
+            }
+        }
+
+        function setAudio(setting) {
+            gameState.soundEnabled = setting === 'on';
+            toggleSound();
+        }
+
+        // Play sound effects
+        function playSound(type) {
+            if (!gameState.soundEnabled) return;
+
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const now = audioContext.currentTime;
+
+            let frequency, duration;
+            switch(type) {
+                case 'success':
+                    frequency = 800;
+                    duration = 0.2;
+                    break;
+                case 'goal':
+                    frequency = 1200;
+                    duration = 0.5;
+                    break;
+                case 'saved':
+                    frequency = 400;
+                    duration = 0.4;
+                    break;
+                default:
+                    frequency = 600;
+                    duration = 0.1;
+            }
+
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.frequency.value = frequency;
+            gain.gain.setValueAtTime(1, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+            osc.start(now);
+            osc.stop(now + duration);
+        }
+
+        // Update header stats
+        function updateHeader() {
             document.getElementById('score').textContent = gameState.score;
             document.getElementById('max-shots').textContent = gameState.maxShots;
+            document.getElementById('best-score').textContent = gameState.bestScore;
+            document.getElementById('games-played').textContent = gameState.gamesPlayed;
             const accuracy = gameState.shots > 0 ? Math.round((gameState.score / gameState.shots) * 100) : 0;
             document.getElementById('accuracy').textContent = accuracy;
         }
@@ -594,7 +1007,6 @@
             gameState.active = true;
             gameState.shots++;
             
-            // Stop power bar
             if (gameState.powerBarInterval) clearInterval(gameState.powerBarInterval);
             
             const target = document.getElementById('aim').value;
@@ -602,24 +1014,22 @@
             const keeper = document.getElementById('keeper');
             const difficulty = difficultySettings[gameState.difficulty];
 
-            // AI keeper logic based on difficulty
+            // AI keeper logic based on difficulty and spin
             const options = Object.keys(coordinates);
             let keeperZone;
             
-            if (Math.random() < difficulty.precision) {
-                // Keeper predicts correctly
+            const spinInfluence = Math.abs(gameState.spin) / 100;
+            if (Math.random() < (difficulty.precision * (1 - spinInfluence * 0.3))) {
                 keeperZone = target;
             } else {
-                // Keeper guesses wrong
                 keeperZone = options[Math.floor(Math.random() * options.length)];
             }
 
-            // Move goalkeeper with animation
+            // Move goalkeeper
             keeper.style.left = coordinates[keeperZone].x;
             keeper.style.top = coordinates[keeperZone].y;
 
-            // Move ball with power influence
-            const powerInfluence = (gameState.power / 100) * 0.3;
+            // Move ball
             ball.style.left = coordinates[target].x;
             ball.style.top = coordinates[target].y;
 
@@ -629,15 +1039,16 @@
                 if (isGoal) {
                     gameState.score++;
                     ball.classList.add('celebrate');
+                    playSound('goal');
                     showToast('⚽ GOAL!!! Absolute masterclass!');
-                    gameState.history.push({ shot: gameState.shots, result: 'GOAL', power: gameState.power });
+                    gameState.history.push({ shot: gameState.shots, result: 'GOAL', power: gameState.power, spin: gameState.spin });
                 } else {
+                    playSound('saved');
                     showToast('⚠️ SAVED! Keeper made an incredible save!');
-                    gameState.history.push({ shot: gameState.shots, result: 'SAVED', power: gameState.power });
+                    gameState.history.push({ shot: gameState.shots, result: 'SAVED', power: gameState.power, spin: gameState.spin });
                 }
 
                 setTimeout(() => {
-                    // Reset positions
                     ball.style.left = '48%';
                     ball.style.top = '';
                     ball.style.bottom = '8%';
@@ -645,10 +1056,9 @@
                     keeper.style.left = '45%';
                     keeper.style.top = '30%';
                     
-                    updateStats();
+                    updateHeader();
                     gameState.active = false;
 
-                    // Check if match is complete
                     if (gameState.shots === gameState.maxShots) {
                         showMatchResults();
                     } else {
@@ -658,16 +1068,51 @@
             }, 500);
         }
 
+        // Undo last shot
+        function undoLastShot() {
+            if (gameState.shots === 0) {
+                showToast('❌ Nothing to undo!');
+                return;
+            }
+
+            const lastShot = gameState.history[gameState.history.length - 1];
+            if (lastShot.result === 'GOAL') {
+                gameState.score--;
+            }
+            gameState.shots--;
+            gameState.history.pop();
+            updateHeader();
+            showToast('↩️ Last shot undone!');
+        }
+
         // Show match results
         function showMatchResults() {
             const accuracy = Math.round((gameState.score / gameState.shots) * 100);
             const saved = gameState.shots - gameState.score;
             let rating = '★☆☆☆☆';
             
-            if (accuracy >= 80) rating = '★★★★★';
-            else if (accuracy >= 60) rating = '★★★★☆';
-            else if (accuracy >= 40) rating = '★★★☆☆';
-            else if (accuracy >= 20) rating = '★★☆☆☆';
+            if (accuracy >= 100) rating = '⭐⭐⭐⭐⭐';
+            else if (accuracy >= 80) rating = '⭐⭐⭐⭐';
+            else if (accuracy >= 60) rating = '⭐⭐⭐';
+            else if (accuracy >= 40) rating = '⭐⭐';
+
+            // Update best score
+            if (gameState.score > gameState.bestScore) {
+                gameState.bestScore = gameState.score;
+                showToast('🏆 New Personal Best!');
+            }
+
+            // Save game data
+            gameState.gamesPlayed++;
+            gameState.allGames.push({
+                score: gameState.score,
+                attempts: gameState.shots,
+                accuracy: accuracy,
+                difficulty: gameState.difficulty,
+                mode: gameState.gameMode,
+                date: new Date().toLocaleString()
+            });
+            saveGameData();
 
             document.getElementById('final-score').textContent = gameState.score;
             document.getElementById('final-attempts').textContent = gameState.shots;
@@ -676,21 +1121,88 @@
             document.getElementById('final-rating').textContent = rating;
             
             document.getElementById('results-panel').classList.add('show');
+            playSound('success');
         }
 
-        // Show statistics
-        function showStats() {
-            if (gameState.shots === 0) {
-                showToast('📊 No statistics yet. Start shooting!');
+        // Update leaderboard
+        function updateLeaderboard() {
+            const sorted = [...gameState.allGames].sort((a, b) => b.score - a.score).slice(0, 10);
+            let html = '';
+            sorted.forEach((game, idx) => {
+                const rankClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : '';
+                html += `
+                    <div class="leaderboard-item">
+                        <div class="rank-badge ${rankClass}">${idx + 1}.</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: bold;">${game.score}/${game.attempts} Goals</div>
+                            <div style="font-size: 12px; opacity: 0.8;">${game.difficulty.toUpperCase()} • ${game.accuracy}%</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div>${game.date}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('leaderboard-list').innerHTML = html || '<div style="text-align: center; padding: 20px;">No games played yet!</div>';
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            if (gameState.allGames.length === 0) {
+                document.getElementById('stat-total-games').textContent = '0';
+                document.getElementById('stat-total-goals').textContent = '0';
+                document.getElementById('stat-avg-accuracy').textContent = '0%';
+                document.getElementById('stat-best-accuracy').textContent = '0%';
+                document.getElementById('recent-games-list').innerHTML = '<div style="text-align: center; padding: 20px;">No games played yet!</div>';
                 return;
             }
 
-            let stats = 'SHOT HISTORY:\n\n';
-            gameState.history.forEach(shot => {
-                stats += `Shot ${shot.shot}: ${shot.result} (Power: ${shot.power}%)\n`;
+            const totalGoals = gameState.allGames.reduce((a, b) => a + b.score, 0);
+            const totalAttempts = gameState.allGames.reduce((a, b) => a + b.attempts, 0);
+            const avgAccuracy = Math.round((totalGoals / totalAttempts) * 100);
+            const bestAccuracy = Math.max(...gameState.allGames.map(g => g.accuracy));
+
+            document.getElementById('stat-total-games').textContent = gameState.allGames.length;
+            document.getElementById('stat-total-goals').textContent = totalGoals;
+            document.getElementById('stat-avg-accuracy').textContent = avgAccuracy + '%';
+            document.getElementById('stat-best-accuracy').textContent = bestAccuracy + '%';
+
+            let recentHtml = '';
+            gameState.allGames.slice(-5).reverse().forEach((game) => {
+                recentHtml += `
+                    <div class="leaderboard-item">
+                        <div style="flex: 1;">
+                            <div style="font-weight: bold;">${game.score}/${game.attempts} Goals (${game.accuracy}%)</div>
+                            <div style="font-size: 12px; opacity: 0.8;">${game.difficulty.toUpperCase()} • ${game.date}</div>
+                        </div>
+                    </div>
+                `;
             });
-            
-            showToast(stats);
+            document.getElementById('recent-games-list').innerHTML = recentHtml;
+        }
+
+        // Export statistics
+        function exportStats() {
+            const data = JSON.stringify(gameState.allGames, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'football_game_stats.json';
+            a.click();
+            showToast('📥 Stats exported!');
+        }
+
+        // Clear data
+        function clearData() {
+            if (confirm('Are you sure? This will clear all your game data!')) {
+                gameState.allGames = [];
+                gameState.bestScore = 0;
+                gameState.gamesPlayed = 0;
+                saveGameData();
+                updateHeader();
+                showToast('🗑️ Data cleared!');
+            }
         }
 
         // Reset game
@@ -698,13 +1210,15 @@
             gameState.score = 0;
             gameState.shots = 0;
             gameState.power = 0;
+            gameState.spin = 0;
             gameState.history = [];
             
             const newAttempts = parseInt(document.getElementById('attempts-input').value) || 5;
             gameState.maxShots = newAttempts;
+            document.getElementById('spin').value = '0';
             
             document.getElementById('results-panel').classList.remove('show');
-            updateStats();
+            updateHeader();
             initPowerBar();
             showToast('🔄 New game started!');
         }
@@ -723,8 +1237,9 @@
 
         // Initialize game
         document.addEventListener('DOMContentLoaded', () => {
+            loadGameData();
             initPowerBar();
-            updateStats();
+            updateHeader();
         });
     </script>
 </body>
