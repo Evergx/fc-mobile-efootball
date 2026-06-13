@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚽ Elite Football Game - Advanced Penalty Shootout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Header Section */
+        .header {
+            width: 100%;
+            max-width: 900px;
+            background: linear-gradient(90deg, #1a2a6c, #b21f1f, #fdbb2d);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #ffd700;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            margin-top: 5px;
+            color: #00ff87;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 900px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Stadium Section */
+        .stadium-container {
+            grid-column: span 2;
+        }
+
+        #stadium {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 600 / 420;
+            background: radial-gradient(circle at 40% 50%, #2d8659, #1a4d2e);
+            border: 6px solid #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* Field Lines */
+        .field-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .center-line {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            background: white;
+            opacity: 0.3;
+        }
+
+        .center-circle {
+            position: absolute;
+            width: 15%;
+            aspect-ratio: 1;
+            border: 2px solid white;
+            border-radius: 50%;
+            left: 42.5%;
+            top: 42.5%;
+            opacity: 0.3;
+        }
+
+        #goal {
+            position: absolute;
+            top: 5%;
+            left: 15%;
+            width: 70%;
+            height: 25%;
+            border: 4px solid #fff;
+            border-bottom: none;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+            border-radius: 15px 15px 0 0;
+        }
+
+        #keeper {
+            position: absolute;
+            top: 30%;
+            left: 45%;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00ecff, #0099cc);
+            border-radius: 50%;
+            border: 3px solid #fff;
+            transition: all 0.3s ease-out;
+            box-shadow: 0 0 20px #00ecff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        #ball {
+            position: absolute;
+            bottom: 8%;
+            left: 48%;
+            width: 36px;
+            height: 36px;
+            background: radial-gradient(circle at 30% 30%, #fff, #999);
+            border-radius: 50%;
+            transition: all 0.4s cubic-bezier(0.1, 0.8, 0.3, 1);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Controls Section */
+        .controls-section {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #00ff87;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #00ff87;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a2e;
+            color: #fff;
+            border: 2px solid #00ff87;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        select:hover, input:hover {
+            border-color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Power Bar */
+        .power-bar {
+            margin-top: 15px;
+        }
+
+        .bar-container {
+            width: 100%;
+            height: 25px;
+            background: #222;
+            border: 2px solid #00ff87;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff87, #00ffff, #ff006e);
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+            font-size: 12px;
+            z-index: 10;
+        }
+
+        /* Buttons Section */
+        .buttons-section {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #ff006e;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        button {
+            padding: 14px 25px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #shoot-btn {
+            background: linear-gradient(135deg, #00ff87, #60efff);
+            color: #000;
+            box-shadow: 0 8px 20px rgba(0, 255, 135, 0.4);
+            font-size: 16px;
+            padding: 16px;
+        }
+
+        #shoot-btn:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 255, 135, 0.6);
+        }
+
+        #shoot-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .secondary-btn {
+            background: linear-gradient(135deg, #ff006e, #d63384);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 0, 110, 0.4);
+        }
+
+        .secondary-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 30px rgba(255, 0, 110, 0.6);
+        }
+
+        /* Results Panel */
+        .results-panel {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #ffd700;
+            max-width: 900px;
+            width: 100%;
+            display: none;
+            margin-top: 20px;
+        }
+
+        .results-panel.show {
+            display: block;
+        }
+
+        .result-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .result-stat {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #ffd700;
+            text-align: center;
+        }
+
+        /* Difficulty Settings */
+        .difficulty-panel {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #ff9800;
+            margin-bottom: 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .difficulty-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .diff-btn {
+            padding: 12px;
+            background: #222;
+            border: 2px solid #ff9800;
+            border-radius: 8px;
+            color: #ff9800;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .diff-btn.active {
+            background: #ff9800;
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.6);
+        }
+
+        .diff-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stadium-container {
+                grid-column: span 1;
+            }
+
+            .header {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Animation for goal celebration */
+        @keyframes celebrate {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .celebrate {
+            animation: celebrate 0.6s ease-out;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            border-left: 4px solid #00ff87;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            max-width: 90%;
+            z-index: 1000;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateX(-50%) translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Stats -->
+    <div class="header">
+        <div class="stat-box">
+            <div class="stat-label">Team Rating</div>
+            <div class="stat-value">101</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Score</div>
+            <div class="stat-value"><span id="score">0</span>/<span id="max-shots">5</span></div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Accuracy</div>
+            <div class="stat-value"><span id="accuracy">0</span>%</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Difficulty</div>
+            <div class="stat-value"><span id="diff-display">NORMAL</span></div>
+        </div>
+    </div>
+
+    <!-- Difficulty Selection -->
+    <div class="difficulty-panel">
+        <div class="control-label">⚙️ Select Difficulty</div>
+        <div class="difficulty-options">
+            <button class="diff-btn active" onclick="setDifficulty('easy')">🟢 Easy</button>
+            <button class="diff-btn" onclick="setDifficulty('normal')">🟡 Normal</button>
+            <button class="diff-btn" onclick="setDifficulty('hard')">🔴 Hard</button>
+            <button class="diff-btn" onclick="setDifficulty('extreme')">⚫ Extreme</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Stadium -->
+        <div class="stadium-container">
+            <div id="stadium">
+                <div class="field-lines">
+                    <div class="center-line"></div>
+                    <div class="center-circle"></div>
+                </div>
+                <div id="goal"></div>
+                <div id="keeper">🧤</div>
+                <div id="ball"></div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-section">
+            <div class="control-group">
+                <label class="control-label">🎯 Shot Direction</label>
+                <select id="aim">
+                    <option value="top-left">⬆️ Top Left Corner 🔥</option>
+                    <option value="top-right">⬆️ Top Right Corner 🔥</option>
+                    <option value="bottom-left">⬇️ Bottom Left</option>
+                    <option value="bottom-right">⬇️ Bottom Right</option>
+                    <option value="center">➡️ Panenka (Center)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">💪 Shot Power</label>
+                <div class="power-bar">
+                    <div class="bar-container">
+                        <div class="bar-fill" id="power-fill"></div>
+                        <div class="bar-value" id="power-value">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">🎮 Total Attempts</label>
+                <input type="number" id="attempts-input" value="5" min="1" max="10">
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="buttons-section">
+            <button id="shoot-btn" onclick="shoot()">⚽ SWIPE & SHOOT</button>
+            <button class="secondary-btn" onclick="resetGame()">🔄 NEW GAME</button>
+            <button class="secondary-btn" onclick="showStats()">📊 STATISTICS</button>
+        </div>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="results-panel" id="results-panel">
+        <div class="result-title" id="result-title">🏆 MATCH COMPLETE!</div>
+        <div class="result-stats">
+            <div class="result-stat">
+                <div style="font-size: 12px; opacity: 0.8;">Final Score</div>
+                <div style="font-size: 20px; margin-top: 5px;"><span id="final-score">0</span>/<span id="final-attempts">5</span></div>
+            </div>
+            <div class="result-stat">
+                <div style="font-size: 12px; opacity: 0.8;">Success Rate</div>
+                <div style="font-size: 20px; margin-top: 5px;"><span id="final-accuracy">0</span>%</div>
+            </div>
+            <div class="result-stat">
+                <div style="font-size: 12px; opacity: 0.8;">Shots Saved</div>
+                <div style="font-size: 20px; margin-top: 5px;"><span id="shots-saved">0</span></div>
+            </div>
+            <div class="result-stat">
+                <div style="font-size: 12px; opacity: 0.8;">Rating</div>
+                <div style="font-size: 20px; margin-top: 5px;" id="final-rating">★★★★★</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        const gameState = {
+            score: 0,
+            shots: 0,
+            maxShots: 5,
+            active: false,
+            difficulty: 'easy',
+            powerBarInterval: null,
+            power: 0,
+            totalPower: 100,
+            history: []
+        };
+
+        // Coordinates for different shot targets
+        const coordinates = {
+            'top-left': { x: '20%', y: '10%' },
+            'top-right': { x: '80%', y: '10%' },
+            'bottom-left': { x: '20%', y: '30%' },
+            'bottom-right': { x: '80%', y: '30%' },
+            'center': { x: '50%', y: '20%' }
+        };
+
+        // Difficulty configurations
+        const difficultySettings = {
+            easy: { keeperSpeed: 0.5, precision: 0.3, name: 'EASY' },
+            normal: { keeperSpeed: 0.7, precision: 0.5, name: 'NORMAL' },
+            hard: { keeperSpeed: 0.9, precision: 0.7, name: 'HARD' },
+            extreme: { keeperSpeed: 1.0, precision: 0.9, name: 'EXTREME' }
+        };
+
+        // Initialize power bar animation
+        function initPowerBar() {
+            gameState.power = 0;
+            if (gameState.powerBarInterval) clearInterval(gameState.powerBarInterval);
+            
+            gameState.powerBarInterval = setInterval(() => {
+                gameState.power = (gameState.power + 2) % 100;
+                updatePowerBar();
+            }, 30);
+        }
+
+        function updatePowerBar() {
+            document.getElementById('power-fill').style.width = gameState.power + '%';
+            document.getElementById('power-value').textContent = gameState.power + '%';
+        }
+
+        // Set difficulty
+        function setDifficulty(level) {
+            gameState.difficulty = level;
+            document.getElementById('diff-display').textContent = difficultySettings[level].name;
+            
+            // Update button styles
+            document.querySelectorAll('.diff-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            showToast(`Difficulty set to ${difficultySettings[level].name}`);
+        }
+
+        // Update stats display
+        function updateStats() {
+            document.getElementById('score').textContent = gameState.score;
+            document.getElementById('max-shots').textContent = gameState.maxShots;
+            const accuracy = gameState.shots > 0 ? Math.round((gameState.score / gameState.shots) * 100) : 0;
+            document.getElementById('accuracy').textContent = accuracy;
+        }
+
+        // Shoot function
+        function shoot() {
+            if (gameState.active || gameState.shots >= gameState.maxShots) return;
+            
+            gameState.active = true;
+            gameState.shots++;
+            
+            // Stop power bar
+            if (gameState.powerBarInterval) clearInterval(gameState.powerBarInterval);
+            
+            const target = document.getElementById('aim').value;
+            const ball = document.getElementById('ball');
+            const keeper = document.getElementById('keeper');
+            const difficulty = difficultySettings[gameState.difficulty];
+
+            // AI keeper logic based on difficulty
+            const options = Object.keys(coordinates);
+            let keeperZone;
+            
+            if (Math.random() < difficulty.precision) {
+                // Keeper predicts correctly
+                keeperZone = target;
+            } else {
+                // Keeper guesses wrong
+                keeperZone = options[Math.floor(Math.random() * options.length)];
+            }
+
+            // Move goalkeeper with animation
+            keeper.style.left = coordinates[keeperZone].x;
+            keeper.style.top = coordinates[keeperZone].y;
+
+            // Move ball with power influence
+            const powerInfluence = (gameState.power / 100) * 0.3;
+            ball.style.left = coordinates[target].x;
+            ball.style.top = coordinates[target].y;
+
+            setTimeout(() => {
+                const isGoal = target !== keeperZone;
+                
+                if (isGoal) {
+                    gameState.score++;
+                    ball.classList.add('celebrate');
+                    showToast('⚽ GOAL!!! Absolute masterclass!');
+                    gameState.history.push({ shot: gameState.shots, result: 'GOAL', power: gameState.power });
+                } else {
+                    showToast('⚠️ SAVED! Keeper made an incredible save!');
+                    gameState.history.push({ shot: gameState.shots, result: 'SAVED', power: gameState.power });
+                }
+
+                setTimeout(() => {
+                    // Reset positions
+                    ball.style.left = '48%';
+                    ball.style.top = '';
+                    ball.style.bottom = '8%';
+                    ball.classList.remove('celebrate');
+                    keeper.style.left = '45%';
+                    keeper.style.top = '30%';
+                    
+                    updateStats();
+                    gameState.active = false;
+
+                    // Check if match is complete
+                    if (gameState.shots === gameState.maxShots) {
+                        showMatchResults();
+                    } else {
+                        initPowerBar();
+                    }
+                }, 600);
+            }, 500);
+        }
+
+        // Show match results
+        function showMatchResults() {
+            const accuracy = Math.round((gameState.score / gameState.shots) * 100);
+            const saved = gameState.shots - gameState.score;
+            let rating = '★☆☆☆☆';
+            
+            if (accuracy >= 80) rating = '★★★★★';
+            else if (accuracy >= 60) rating = '★★★★☆';
+            else if (accuracy >= 40) rating = '★★★☆☆';
+            else if (accuracy >= 20) rating = '★★☆☆☆';
+
+            document.getElementById('final-score').textContent = gameState.score;
+            document.getElementById('final-attempts').textContent = gameState.shots;
+            document.getElementById('final-accuracy').textContent = accuracy;
+            document.getElementById('shots-saved').textContent = saved;
+            document.getElementById('final-rating').textContent = rating;
+            
+            document.getElementById('results-panel').classList.add('show');
+        }
+
+        // Show statistics
+        function showStats() {
+            if (gameState.shots === 0) {
+                showToast('📊 No statistics yet. Start shooting!');
+                return;
+            }
+
+            let stats = 'SHOT HISTORY:\n\n';
+            gameState.history.forEach(shot => {
+                stats += `Shot ${shot.shot}: ${shot.result} (Power: ${shot.power}%)\n`;
+            });
+            
+            showToast(stats);
+        }
+
+        // Reset game
+        function resetGame() {
+            gameState.score = 0;
+            gameState.shots = 0;
+            gameState.power = 0;
+            gameState.history = [];
+            
+            const newAttempts = parseInt(document.getElementById('attempts-input').value) || 5;
+            gameState.maxShots = newAttempts;
+            
+            document.getElementById('results-panel').classList.remove('show');
+            updateStats();
+            initPowerBar();
+            showToast('🔄 New game started!');
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Initialize game
+        document.addEventListener('DOMContentLoaded', () => {
+            initPowerBar();
+            updateStats();
+        });
+    </script>
+</body>
+</html>
