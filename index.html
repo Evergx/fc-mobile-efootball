@@ -3,76 +3,200 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FC Mobile x eFootball Mashup</title>
+  <title>OMEGA KICK: WORLD LEGENDS ARENA</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <header class="panel hero-top">
+    <header class="panel app-header">
       <div>
-        <p class="eyebrow">FC Mobile x eFootball</p>
-        <h1>Penalty Shootout Blitz</h1>
-        <p class="subline">Choose your target, charge your power, and beat the keeper in a mobile-style shootout.</p>
+        <p class="eyebrow">OMEGA KICK ARENA</p>
+        <h1>World Legends Arena</h1>
+        <p class="note">Train your squad, earn coins, and finish every shootout like a true mobile football champion.</p>
       </div>
-      <div class="hero-badges">
-        <span class="chip">Penalty Mode</span>
-        <span class="chip">Mobile UI</span>
-        <span class="chip">Quick Play</span>
+      <div class="status-row">
+        <div class="currency-pill">🪙 <span id="coin-count">5,000</span></div>
+        <div class="currency-pill gem-pill">💎 <span id="gem-count">500</span></div>
       </div>
     </header>
 
-    <section class="panel score-grid">
-      <div class="stat-box">
-        <span>Goals</span>
-        <strong id="score">0</strong>
-      </div>
-      <div class="stat-box">
-        <span>Attempts</span>
-        <strong id="attempts">5</strong>
-      </div>
-      <div class="stat-box accent">
-        <span>Streak</span>
-        <strong id="streak">0</strong>
-      </div>
-      <div class="stat-box">
-        <span>Best Score</span>
-        <strong id="best-score">0</strong>
+    <section class="panel screen active" id="home-screen">
+      <div class="home-grid">
+        <article class="feature-card">
+          <p class="eyebrow">Quick Play</p>
+          <h2>Penalty Strike</h2>
+          <p>Jump straight into the action and hit the top corner with a swipe-style penalty experience.</p>
+          <button class="button primary" onclick="openScreen('game-screen')">Play Now</button>
+        </article>
+
+        <article class="feature-card">
+          <p class="eyebrow">Live Match</p>
+          <h2>Event Rush</h2>
+          <p>Simulate the excitement of live match moments with score swings, pressure shots, and club pride.</p>
+          <button class="button secondary" onclick="openScreen('live-screen')">Join Live</button>
+        </article>
+
+        <article class="feature-card promo-card wide-card">
+          <p class="eyebrow">Copywriter</p>
+          <h2>OMEGA KICK Story</h2>
+          <p>Experience punchy club marketing text, polished player branding, and instant promo messaging built for elite football fans.</p>
+          <ul class="promo-list">
+            <li>Fast-action gameplay hook</li>
+            <li>Club progression narrative</li>
+            <li>Live event thrill copy</li>
+          </ul>
+          <button class="button primary" onclick="openScreen('game-screen')">Launch the Game</button>
+        </article>
+
+        <article class="feature-card wide-card">
+          <div class="panel-header compact">
+            <div>
+              <p class="eyebrow">Team Power</p>
+              <h2 id="team-power">88</h2>
+            </div>
+            <button class="button ghost" onclick="openScreen('squad-screen')">Manage Squad</button>
+          </div>
+          <p>Collect elite players, boost your lineup, and unlock club upgrades to dominate every challenge.</p>
+        </article>
       </div>
     </section>
 
-    <section class="panel pitch-card">
-      <div class="goalkeeper-zone" id="keeper-zone">Keeper: ?</div>
-      <div class="pitch-grid">
-        <button class="zone" data-zone="Top Left Corner">Top Left</button>
-        <button class="zone" data-zone="Top Right Corner">Top Right</button>
-        <button class="zone zone-center" data-zone="Panenka (Center)">Panenka</button>
-        <button class="zone" data-zone="Bottom Left">Bottom Left</button>
-        <button class="zone" data-zone="Bottom Right">Bottom Right</button>
+    <section class="panel screen" id="game-screen">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Penalty Arena</p>
+          <h2>Target the goal</h2>
+        </div>
+        <div class="panel-header-actions">
+          <button class="button ghost" onclick="openScreen('home-screen')">Home</button>
+          <button class="button ghost" onclick="openScreen('profile-screen')">Profile</button>
+        </div>
       </div>
-      <div class="note" id="result-text">Choose your direction and take the first shot.</div>
+
+      <div class="score-grid">
+        <div class="stat-box"><span>Goals</span><strong id="score">0</strong></div>
+        <div class="stat-box"><span>Attempts</span><strong id="attempts">5</strong></div>
+        <div class="stat-box accent"><span>Streak</span><strong id="streak">0</strong></div>
+        <div class="stat-box"><span>Best</span><strong id="best-score">0</strong></div>
+      </div>
+
+      <article class="panel pitch-card">
+        <div class="goalkeeper-zone" id="keeper-zone">Keeper: ?</div>
+        <div class="pitch-grid">
+          <button class="zone" data-zone="Top Left Corner">Top Left</button>
+          <button class="zone" data-zone="Top Right Corner">Top Right</button>
+          <button class="zone zone-center" data-zone="Panenka (Center)">Panenka</button>
+          <button class="zone" data-zone="Bottom Left">Bottom Left</button>
+          <button class="zone" data-zone="Bottom Right">Bottom Right</button>
+        </div>
+        <p class="note" id="result-text">Choose your direction and take the first shot.</p>
+      </article>
+
+      <div class="controls">
+        <div class="select-wrap">
+          <label for="shot-choice">Shot Direction</label>
+          <select id="shot-choice">
+            <option>Top Left Corner</option>
+            <option>Top Right Corner</option>
+            <option>Bottom Left</option>
+            <option>Bottom Right</option>
+            <option>Panenka (Center)</option>
+          </select>
+        </div>
+        <div class="select-wrap">
+          <label>Power</label>
+          <div id="power-meter">75%</div>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="button primary" id="shoot-btn">Swipe & Shoot</button>
+        <button class="button secondary" id="power-btn">Charge Power</button>
+        <button class="button ghost restart-btn" id="restart-btn">Restart</button>
+      </div>
     </section>
 
-    <section class="panel controls">
-      <div class="select-wrap">
-        <label for="shot-choice">Shot Direction</label>
-        <select id="shot-choice">
-          <option>Top Left Corner</option>
-          <option>Top Right Corner</option>
-          <option>Bottom Left</option>
-          <option>Bottom Right</option>
-          <option>Panenka (Center)</option>
-        </select>
+    <section class="panel screen" id="live-screen">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Live Match</p>
+          <h2>Simulated Multiplayer</h2>
+        </div>
+        <button class="button ghost" onclick="openScreen('home-screen')">Home</button>
       </div>
-      <div class="select-wrap">
-        <label>Power</label>
-        <div id="power-meter">75%</div>
+
+      <div class="score-grid live-scores">
+        <div class="stat-box"><span>You</span><strong id="live-score-you">0</strong></div>
+        <div class="stat-box accent"><span>Opponent</span><strong id="live-score-opponent">0</strong></div>
+        <div class="stat-box"><span>Time</span><strong id="live-minute">00:00</strong></div>
       </div>
-      <button class="shoot-btn" id="shoot-btn">Swipe & Shoot</button>
-      <button class="ghost-btn" id="power-btn">Charge Power</button>
-      <button class="ghost-btn restart-btn" id="restart-btn">Restart</button>
+
+      <article class="panel live-panel">
+        <div class="live-feed" id="live-feed"></div>
+        <p class="note" id="live-chance">Your live shot is ready. Score to keep the momentum.</p>
+      </article>
+
+      <div class="action-row">
+        <button class="button primary" onclick="startLiveMatch()">Start Live Event</button>
+        <button class="button secondary" onclick="takeLiveShot()">Take Live Shot</button>
+        <button class="button ghost restart-btn" onclick="quitLiveMatch()">Exit Live</button>
+      </div>
     </section>
+
+    <section class="panel screen" id="squad-screen">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">My Squad</p>
+          <h2>Team Roster</h2>
+        </div>
+        <button class="button ghost" onclick="openScreen('home-screen')">Home</button>
+      </div>
+      <div class="squad-row" id="squad-grid"></div>
+    </section>
+
+    <section class="panel screen" id="store-screen">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Store</p>
+          <h2>Club Shop</h2>
+        </div>
+        <button class="button ghost" onclick="openScreen('home-screen')">Home</button>
+      </div>
+      <div class="store-grid" id="store-grid"></div>
+    </section>
+
+    <section class="panel screen" id="profile-screen">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Manager Profile</p>
+          <h2>Identity Hub</h2>
+        </div>
+        <button class="button ghost" onclick="openScreen('home-screen')">Home</button>
+      </div>
+      <div class="profile-grid">
+        <article class="panel profile-card">
+          <p class="eyebrow">Manager</p>
+          <div class="profile-avatar" id="profile-avatar">⚽</div>
+          <div class="select-wrap">
+            <label for="username-input">Manager Name</label>
+            <input id="username-input" type="text" placeholder="Enter handle" />
+          </div>
+          <button class="button primary" onclick="saveUsername()">Save Name</button>
+        </article>
+        <article class="panel profile-card">
+          <p class="eyebrow">Choose Avatar</p>
+          <div class="avatar-grid" id="avatar-selection-grid"></div>
+        </article>
+      </div>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="nav-button active" onclick="openScreen('home-screen')">Home</button>
+      <button class="nav-button" onclick="openScreen('game-screen')">Shootout</button>
+      <button class="nav-button" onclick="openScreen('live-screen')">Live</button>
+      <button class="nav-button" onclick="openScreen('squad-screen')">Squad</button>
+      <button class="nav-button" onclick="openScreen('store-screen')">Store</button>
+    </nav>
   </div>
-
   <script src="script.js"></script>
 </body>
 </html>
