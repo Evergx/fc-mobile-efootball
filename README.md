@@ -13,7 +13,7 @@ A fun penalty shootout game combining the aesthetic of **FC Mobile** and **eFoot
 
 2. **Click "Swipe & Shoot"** to take your penalty
 
-3. **Beat the goalkeeper** - if the keeper isn't in your target zone, it's a GOAL! ⚽
+3. **Use the power meter** to raise your finishing chance when your chosen corner beats the keeper's guess. ⚽
 
 4. **You have 5 attempts** to score as many goals as possible
 
